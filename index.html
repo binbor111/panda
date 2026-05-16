@@ -8,7 +8,7 @@
       name="description"
       content="盼达农业 PANDA agro，专业种植销售富硒樱桃小番茄，提供红、黄、绿、米白、紫五色品种与高端礼盒方案。"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20260516-footer-image" />
   </head>
   <body>
     <header class="site-header">
@@ -196,39 +196,74 @@
       </section>
     </main>
     <footer class="site-footer">
-      <div class="footer-brand">
-        <img src="./assets/logo/wordmark-gold.png" alt="PANDA 盼达农业" />
-        <p>成都盼达农业有限公司，专注富硒樱桃小番茄种植、分级、包装与多渠道交付。</p>
-      </div>
-      <div class="footer-grid" aria-label="页脚信息">
-        <div>
-          <small>Company</small>
-          <strong>成都盼达农业有限公司</strong>
+      <div class="footer-shell">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top" aria-label="返回盼达农业首页">
+            <img src="./assets/logo/wordmark-gold.png" alt="PANDA 盼达农业" />
+          </a>
+          <div class="footer-statement">
+            <p>成都盼达农业有限公司，专注富硒樱桃小番茄种植、分级、包装与多渠道交付。</p>
+            <a class="footer-wecom" href="https://work.weixin.qq.com/kfid/kfc893b7f96deb469e2" target="_blank" rel="noopener">
+              <img src="./assets/logo/sidebar-panda.gif" alt="" aria-hidden="true" />
+              <span><strong>企业微信咨询</strong><small>渠道采购 / 礼盒定制 / 团购合作</small></span>
+            </a>
+          </div>
         </div>
-        <div>
-          <small>Address</small>
-          <strong>成都彭州濛阳</strong>
+
+        <div class="footer-grid" aria-label="页脚信息">
+          <div>
+            <small>Company</small>
+            <strong>成都盼达农业有限公司</strong>
+          </div>
+          <div>
+            <small>Address</small>
+            <strong>成都彭州濛阳</strong>
+          </div>
+          <div>
+            <small>Email</small>
+            <a href="mailto:hi@pandanongye.cn">hi@pandanongye.cn</a>
+          </div>
+          <div>
+            <small>Phone</small>
+            <a href="tel:18048886888">罗经理：18048886888</a>
+          </div>
+          <div class="footer-channels">
+            <small>Channels</small>
+            <span><b>零售</b><b>批发</b><b>商超</b><b>电商</b><b>出口</b><b>团购</b><b>礼盒</b></span>
+          </div>
         </div>
-        <div>
-          <small>Email</small>
-          <a href="mailto:hi@pandanongye.cn">hi@pandanongye.cn</a>
+
+        <div class="footer-bottom">
+          <span>© 2026 成都盼达农业有限公司</span>
+          <a href="#top">返回顶部</a>
         </div>
-        <div>
-          <small>Channels</small>
-          <span>零售 / 批发 / 商超 / 电商 / 出口 / 团购 / 礼盒</span>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 成都盼达农业有限公司</span>
-        <a href="#top">返回顶部</a>
       </div>
     </footer>
+
+    <a
+      class="wecom-float"
+      href="https://work.weixin.qq.com/kfid/kfc893b7f96deb469e2"
+      target="_blank"
+      rel="noopener"
+      aria-label="打开企业微信客服对话"
+      data-wecom-chat
+    >
+      <span class="wecom-float-icon" aria-hidden="true">
+        <img src="./assets/logo/sidebar-panda.gif" alt="" />
+      </span>
+      <span class="wecom-float-copy">
+        <strong>企业微信咨询</strong>
+        <small>点击发起对话</small>
+      </span>
+    </a>
+
     <script>
       const varietyButtons = document.querySelectorAll("[data-variety]");
       const varietyCards = document.querySelectorAll("[data-variety-card]");
       const varietyImage = document.querySelector("#variety-image");
       const aboutTabs = document.querySelectorAll("[data-about-tab]");
       const aboutPanels = document.querySelectorAll("[data-about-panel]");
+      const wecomChat = document.querySelector("[data-wecom-chat]");
 
       varietyButtons.forEach((button) => {
         button.addEventListener("click", () => {
@@ -265,6 +300,13 @@
             panel.hidden = !isCurrent;
           });
         });
+      });
+
+      wecomChat?.addEventListener("click", (event) => {
+        if (wecomChat.href.includes("YOUR_KF_ID")) {
+          event.preventDefault();
+          alert("请先把企业微信客服链接替换到页面中的 href，再上线使用。");
+        }
       });
     </script>
   </body>
